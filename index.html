@@ -72,7 +72,7 @@ input:disabled{background:#F3F4F6 !important;color:#9CA3AF !important}
     <button onclick="playGame(0)" class="card p-4 text-center"><span class="text-4xl">🐻</span><div class="purple-text font-display font-bold mt-2">Letter Adventure</div><div class="text-card-gray text-[11px]">✅ 已解鎖 • 即時發音</div><div class="mt-2 bg-[#EDE9FE] purple-text text-[10px] font-extrabold px-2 py-0.5 rounded-full inline-block">玩 1 次 +<span class="earn-pts">100</span> pts</div></button>
     <button onclick="switchTab('games')" class="card card-locked p-4 text-center"><span class="text-4xl">🌈</span><div class="purple-text font-display font-bold mt-2">解鎖另外 14 款</div><div class="text-card-gray text-[11px]">🔒 要打解鎖碼先開</div><div class="mt-2 vibrant-btn text-[10px] font-extrabold px-2 py-0.5 rounded-full inline-block">輸入解鎖碼</div></button>
   </div>
-
+<!-- 
   <div id="play-area" class="card p-5 text-center space-y-3 hidden">
     <div class="flex justify-between items-center"><h3 id="play-title" class="purple-text font-display font-bold text-xl">遊戲</h3><button onclick="closePlayArea()" class="bg-[#EDE9FE] purple-text font-black text-xs px-2 py-1 rounded-full">✕ 關閉</button></div>
     <p id="play-desc" class="text-card-gray text-xs"></p>
@@ -82,8 +82,16 @@ input:disabled{background:#F3F4F6 !important;color:#9CA3AF !important}
     <div id="play-options" class="flex flex-wrap justify-center gap-3 pt-1"></div>
     <p id="play-feedback" class="purple-text font-bold text-sm h-5"></p>
     <p class="text-[11px] text-card-gray">答啱 +100 分，答錯唔扣分，再試過！</p>
+  </div>-->
+<div id="game-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
+  <div class="game-white-card max-w-sm w-full p-6 text-center space-y-3.5 animate-view">
+    <div id="modal-game-icon" class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 border border-deep-gold/40 flex items-center justify-center text-4xl">🐻‍❄️</div>
+    <h3 id="modal-game-title" class="text-deep-gold font-display font-bold text-2xl">Game Name</h3>
+    <p id="modal-game-partner" class="text-deep-gold text-xs font-extrabold">合作下載平台</p>
+    <p id="modal-game-desc" class="text-card-gray text-xs leading-relaxed">遊戲介紹內容</p>
+    <div class="pt-1 space-y-2"><button type="button" id="modal-download-btn" onclick="confirmDownloadRedirect()" class="w-full bg-laisee-red text-bright-gold font-black text-sm py-3.5 rounded-2xl shadow-lg active:scale-95 transition">前往下載</button><button type="button" onclick="closeGameModal()" class="w-full bg-amber-50 text-card-gray font-bold text-xs py-2.5 rounded-xl border border-deep-gold/20 hover:bg-amber-100 transition">返回列表</button></div>
   </div>
-
+</div>
   <div id="unlock-box" class="card p-4 space-y-2">
     <h3 class="purple-text font-bold text-sm">🔓 免費版：輸入解鎖碼先解鎖</h3>
     <p class="text-card-gray text-xs leading-relaxed">一開始只有 <b>第 1 款已解鎖</b>，其餘 14 款上鎖 🔒<br>1. 禁「免費試玩」→ WhatsApp 聯絡我哋<br>2. 人員驗證後，會 WhatsApp 俾你一人一碼<br>3. 打啱一次 = 解鎖 15 款 1 小時，<b>最多 3 次，打錯唔扣，用過即作廢</b></p>
@@ -313,12 +321,12 @@ function playGame(index) {
   if (index !== 0 && !isUnlockedAll()) { showToast('🔒 呢款仲上鎖！免費版要待確認解鎖碼後，才解鎖 15 款 1 小時！'); openCodeModal(); return; }
   currentGameIndex = index;
   var g = GAMES[index];
-  document.getElementById('play-area').classList.remove('hidden');
+  /*document.getElementById('play-area').classList.remove('hidden');*/
   document.getElementById('play-title').textContent = g.emoji + ' ' + g.name;
   document.getElementById('play-desc').textContent = g.desc + ' • 答啱加分，答錯再試！';
   switchTabKeepPlay();
   nextQuestion();
-  document.getElementById('play-area').scrollIntoView({ behavior: 'smooth' });
+ /* document.getElementById('play-area').scrollIntoView({ behavior: 'smooth' });*/
 }
 function switchTabKeepPlay() { var secs = document.querySelectorAll('.tab-section'); for (var i = 0; i < secs.length; i++) { secs[i].classList.toggle('hidden', secs[i].id !== 'tab-home'); } }
 function nextQuestion() {
@@ -596,6 +604,14 @@ function renderAll() {
   else { lg.innerHTML = '<p class="text-card-gray text-xs text-center py-2">未有紀錄，玩一次遊戲即加分！</p>'; }
   var inp = document.getElementById('input-name'); if (inp && document.activeElement !== inp) inp.value = state.name || '';
 }
+      const game = GAMES.find((g) => g.id === userState.selectedGameId); if (!game) return;
+    if (!userState.downloadedGameIds.includes(game.id)) {
+      userState.downloadedGameIds.push(game.id);
+    }
+    const earned = calculateGameEarnPoints(); recordLedgerEntry(`下載導流：${game.name}`, earned);
+    try { window.open(game.url, '_blank', 'noopener,noreferrer'); } catch (err) {}
+    closeGameModal(); showToast(`🎉 跳轉下載 ${game.name}，已動態獲得 +${earned} points！`);
+  }
 window.addEventListener('DOMContentLoaded', function() {
   localStorage.removeItem('mochi_unlocked_all');
   renderAll();
