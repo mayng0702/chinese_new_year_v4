@@ -72,26 +72,6 @@ input:disabled{background:#F3F4F6 !important;color:#9CA3AF !important}
     <button onclick="playGame(0)" class="card p-4 text-center"><span class="text-4xl">🐻</span><div class="purple-text font-display font-bold mt-2">Letter Adventure</div><div class="text-card-gray text-[11px]">✅ 已解鎖 • 即時發音</div><div class="mt-2 bg-[#EDE9FE] purple-text text-[10px] font-extrabold px-2 py-0.5 rounded-full inline-block">玩 1 次 +<span class="earn-pts">100</span> pts</div></button>
     <button onclick="switchTab('games')" class="card card-locked p-4 text-center"><span class="text-4xl">🌈</span><div class="purple-text font-display font-bold mt-2">解鎖另外 14 款</div><div class="text-card-gray text-[11px]">🔒 要打解鎖碼先開</div><div class="mt-2 vibrant-btn text-[10px] font-extrabold px-2 py-0.5 rounded-full inline-block">輸入解鎖碼</div></button>
   </div>
-<!-- 
-  <div id="play-area" class="card p-5 text-center space-y-3 hidden">
-    <div class="flex justify-between items-center"><h3 id="play-title" class="purple-text font-display font-bold text-xl">遊戲</h3><button onclick="closePlayArea()" class="bg-[#EDE9FE] purple-text font-black text-xs px-2 py-1 rounded-full">✕ 關閉</button></div>
-    <p id="play-desc" class="text-card-gray text-xs"></p>
-    <div class="text-6xl" id="play-emoji">🍎</div>
-    <p id="play-question" class="purple-text font-black text-lg">問題</p>
-    <button id="play-speak-btn" onclick="speakCurrent()" class="w-full vibrant-btn btn-full font-black py-3 rounded-xl">▶ 播發音</button>
-    <div id="play-options" class="flex flex-wrap justify-center gap-3 pt-1"></div>
-    <p id="play-feedback" class="purple-text font-bold text-sm h-5"></p>
-    <p class="text-[11px] text-card-gray">答啱 +100 分，答錯唔扣分，再試過！</p>
-  </div>-->
-<div id="game-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
-  <div class="game-white-card max-w-sm w-full p-6 text-center space-y-3.5 animate-view">
-    <div id="modal-game-icon" class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 border border-deep-gold/40 flex items-center justify-center text-4xl">🐻‍❄️</div>
-    <h3 id="modal-game-title" class="text-deep-gold font-display font-bold text-2xl">Game Name</h3>
-    <p id="modal-game-partner" class="text-deep-gold text-xs font-extrabold">合作下載平台</p>
-    <p id="modal-game-desc" class="text-card-gray text-xs leading-relaxed">遊戲介紹內容</p>
-    <div class="pt-1 space-y-2"><button type="button" id="modal-download-btn" onclick="confirmDownloadRedirect()" class="w-full bg-laisee-red text-bright-gold font-black text-sm py-3.5 rounded-2xl shadow-lg active:scale-95 transition">前往下載</button><button type="button" onclick="closeGameModal()" class="w-full bg-amber-50 text-card-gray font-bold text-xs py-2.5 rounded-xl border border-deep-gold/20 hover:bg-amber-100 transition">返回列表</button></div>
-  </div>
-</div>
   <div id="unlock-box" class="card p-4 space-y-2">
     <h3 class="purple-text font-bold text-sm">🔓 免費版：輸入解鎖碼先解鎖</h3>
     <p class="text-card-gray text-xs leading-relaxed">一開始只有 <b>第 1 款已解鎖</b>，其餘 14 款上鎖 🔒<br>1. 禁「免費試玩」→ WhatsApp 聯絡我哋<br>2. 人員驗證後，會 WhatsApp 俾你一人一碼<br>3. 打啱一次 = 解鎖 15 款 1 小時，<b>最多 3 次，打錯唔扣，用過即作廢</b></p>
@@ -101,7 +81,6 @@ input:disabled{background:#F3F4F6 !important;color:#9CA3AF !important}
     <p id="unlock-hint" class="text-[11px] text-card-gray"></p>
     <button id="home-usedup-btn" onclick="switchTab('pricing')" class="hidden w-full bg-[#7C3AED] text-white font-black py-3 rounded-xl text-sm">3 次用晒，買會員繼續玩</button>
   </div>
-
   <div id="pending-box" class="card p-4 space-y-2 hidden" style="border-color:#DDD6FE">
     <h3 class="purple-text font-bold text-sm">⏳ 待確認付款</h3>
     <p id="pending-text" class="text-card-gray text-xs leading-relaxed"></p>
@@ -109,7 +88,6 @@ input:disabled{background:#F3F4F6 !important;color:#9CA3AF !important}
     <input id="payment-code" placeholder="輸入確認碼 例如 PAY148-XXXX" class="input-full p-3 rounded-xl border border-[#DDD6FE] text-sm outline-none uppercase text-center">
     <button onclick="confirmPayment()" class="w-full bg-[#8B5CF6] text-white font-black text-sm py-3.5 rounded-xl btn-full">✅ 已付款，確認</button>
   </div>
-
   <div class="card p-4 flex justify-between items-center gap-3"><div><h3 class="purple-text font-display font-bold">🌈 分享好友賺積分</h3><p class="text-card-gray text-xs mt-0.5">介紹朋友試玩，儲分換問功課！</p></div><button onclick="shareToFriends()" class="vibrant-btn font-black text-xs px-3 py-2.5 rounded-xl shrink-0">分享 +<span class="share-pts">300</span></button></div>
   <div class="card p-4"><h3 class="purple-text font-bold text-sm">📅 7 天衝刺營每日功課 (第 <span id="camp-day">1</span> 日)</h3><p id="camp-task" class="text-card-gray text-xs mt-1 leading-relaxed">今日：A - Apple，拍 10 秒片 WhatsApp 俾我，我幫你改發音！</p><p id="camp-homework" class="purple-text text-xs font-bold mt-1"></p><p class="text-card-gray text-[11px] mt-1">⏰ 平日及週末 7:30pm 後統一回覆 • 每日只限 5 名</p></div>
 </section>
@@ -213,10 +191,24 @@ input:disabled{background:#F3F4F6 !important;color:#9CA3AF !important}
 <button data-tab="pricing" onclick="switchTab('pricing')" class="nav-btn flex flex-col items-center py-1.5 rounded-2xl text-card-gray font-bold"><span>👑</span><span class="text-[12px]">付款</span></button>
 <button data-tab="profile" onclick="switchTab('profile')" class="nav-btn flex flex-col items-center py-1.5 rounded-2xl text-card-gray font-bold"><span>👤</span><span class="text-[12px]">簡介</span></button>
 </div></nav>
+
+<!-- 修正版 Game Modal：放喺 main 外面，唔好再塞喺 home 入面 -->
+<div id="game-modal" class="fixed inset-0 z-[115] hidden items-center justify-center bg-black/70 p-4">
+  <div class="card max-w-sm w-full p-6 text-center space-y-3.5 animate-view !overflow-visible">
+    <div id="modal-game-icon" class="w-20 h-20 mx-auto rounded-2xl bg-[#EDE9FE] border-2 border-[#DDD6FE] flex items-center justify-center overflow-hidden text-4xl">🐻</div>
+    <h3 id="modal-game-title" class="purple-text font-display font-bold text-2xl">Game Name</h3>
+    <p id="modal-game-partner" class="purple-text text-xs font-extrabold">合作平台</p>
+    <p id="modal-game-desc" class="text-card-gray text-xs leading-relaxed">遊戲介紹</p>
+    <div class="pt-1 space-y-2">
+      <button type="button" id="modal-download-btn" onclick="confirmDownloadRedirect()" class="w-full vibrant-btn font-black text-sm py-3.5 rounded-2xl">前往遊戲</button>
+      <button type="button" onclick="closeGameModal()" class="w-full bg-[#EDE9FE] text-card-gray font-bold text-xs py-2.5 rounded-xl">返回列表</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[110] hidden bg-white text-[#4C1D95] border-2 border-[#8B5CF6] font-extrabold text-xs px-4 py-2.5 rounded-full shadow-2xl max-w-[90vw] text-center"></div>
 
 <script>
-// ===== 後端驗證 URL - 已接你個 Sheet =====
 var BACKEND_URL = 'https://script.google.com/macros/s/AKfycbyn3R0bzXASxIuHkZQK_JbTVMk3MZra9AwCAtPfGDzMD4U8QxImM0yT3-OD4UgdyG6LBQ/exec';
 var SHARE_URL = 'https://mayng0702.github.io/chinese_new_year_v4';
 var WHATSAPP_NUMBER = '85293638593';
@@ -233,7 +225,6 @@ function getTryLeftMin() { return Math.ceil(getTryLeftSec() / 60); }
 function isTrySessionActive() { return getTryEnd() > Date.now(); }
 function isTryUsedUp() { return getTryUsed() >= TRY_MAX_USES; }
 function startTrySession() { if (isTryUsedUp()) return false; var used = getTryUsed() + 1; localStorage.setItem(TRY_USED_KEY, String(used)); localStorage.setItem(TRY_END_KEY, String(Date.now() + TRY_ONE_HOUR)); return used; }
-// 問後端驗證碼，一次性，用完即作廢
 async function verifyCodeWithBackend(code) {
   try {
     var url = BACKEND_URL + '?code=' + encodeURIComponent(code) + '&phone=' + encodeURIComponent(state.name || '');
@@ -264,24 +255,9 @@ function isPaidPlan() {
   return false;
 }
 function isUnlockedAll() { if (isPaidPlan()) return true; if (isTrySessionActive()) return true; return false; }
-/*var GAMES = [
-  { name: 'Letter Adventure', emoji: '🐻', type: 'letter', desc: '聽音揀字母' },
-  { name: 'Sound Bingo', emoji: '🎤', type: 'bingo', desc: '聽音揀啱個字' },
-  { name: 'Word Puzzle', emoji: '🧩', type: 'puzzle', desc: '拼字遊戲' },
-  { name: 'Reading Quest', emoji: '📖', type: 'reading', desc: '睇句揀啱圖' },
-  { name: 'Lai See Catch', emoji: '🧧', type: 'laisee', desc: '接利是學數字' },
-  { name: 'Memory Match', emoji: '🃏', type: 'memory', desc: '記憶配對' },
-  { name: 'Sing and Say', emoji: '🎵', type: 'sing', desc: '唱歌學英文' },
-  { name: 'Daily Challenge', emoji: '👑', type: 'daily', desc: '每日一問' },
-  { name: 'Spelling Bee', emoji: '🐝', type: 'spell', desc: '串字比賽' },
-  { name: 'Rhyme Time', emoji: '🎶', type: 'rhyme', desc: '押韻配對' },
-  { name: 'Story Builder', emoji: '📚', type: 'story', desc: '砌故事' },
-  { name: 'Maths Fun', emoji: '🔢', type: 'math', desc: '數學加減' },
-  { name: 'Coding Junior', emoji: '💻', type: 'coding', desc: '編程邏輯' },
-  { name: '中文點讀', emoji: '🇭🇰', type: 'chinese', desc: '粵語點讀' },
-  { name: 'Pronunciation Star', emoji: '⭐', type: 'pronounce', desc: '發音之星' }
-];*/
-    const GAMES = [
+
+// ===== 15 款遊戲 - 修正版：統一 id / name / emoji(.png) / partner / desc / url =====
+const GAMES = [
     { id: 'az-shadow-match', name: 'A-Z幼兒字母影子配對遊戲', emoji: 'Meta_AI_tmp_a_20261203_221119.png', partner: 'Phonics Shadow Lab', desc: '觀察英文字母輪廓與影子配對，訓練幼兒字母辨識力與自然拼讀基礎，點擊前往遊玩即可賺取積分。', url: 'https://mayng0702.github.io/matched_image/' },
     { id: 'az-christmas-tree', name: 'A-Z奇幻聖誕樹裝飾英文遊戲', emoji: 'Meta_AI_tmp_b_20261203_221122.png', partner: 'Festive English World', desc: '掛上 A-Z 字母裝飾品佈置奇幻聖誕樹，邊玩節日小遊戲邊記住英文字母與單字發音！', url: 'https://mayng0702.github.io/christmas_tree_decorations/' },
     { id: 'cantonese-english-match', name: '粵語雙語生字配對學習樂園', emoji: 'Meta_AI_tmp_c_20261203_221125.png', partner: 'Bilingual Kids Hub', desc: '透過粵語與英語雙語生字配對互動，輕鬆建立中英詞彙聯繫與雙語聽讀能力。', url: 'https://mayng0702.github.io/cantonese_english_matching' },
@@ -297,69 +273,47 @@ function isUnlockedAll() { if (isPaidPlan()) return true; if (isTrySessionActive
     { id: 'money-shop', name: '小商店扮買野', emoji: 'Meta_AI_kitty5_moneyshop_20261203_233649.png', partner: 'Money shop', desc: '模擬小小商店購物與找續計算，在互動買賣中學習金錢概念與日常英語對話。', url: 'https://mayng0702.github.io/money_shop' },
     { id: 'phonics-game', name: '拼音遊戲', emoji: 'Meta_AI_kitty6_phonics_20261203_233652.png', partner: 'Phonics game', desc: '經典自然拼讀發音與字母組合練習遊戲，掌握見字讀音與聽音拼字核心技巧！', url: 'https://mayng0702.github.io/phonics_game' },
     { id: 'car-racing-matching', name: '賽車-賽車對對碰', emoji: 'Meta_AI_kitty7_car_20261203_233656.png', partner: 'Driving', desc: '極速賽車配對衝刺挑戰，答對配對題目為賽車加速衝線，立即前往體驗儲分！', url: 'https://mayng0702.github.io/car_matching' }
-  ];
-var GAME_QUESTIONS = {
-  letter: [{ q: 'Apple 開頭係咩字母？', emoji: '🍎', answer: 'A', opts: ['A', 'B', 'C'], speak: 'Apple' }, { q: 'Ball 開頭係咩字母？', emoji: '⚽', answer: 'B', opts: ['A', 'B', 'D'], speak: 'Ball' }, { q: 'Cat 開頭係咩字母？', emoji: '🐱', answer: 'C', opts: ['C', 'K', 'S'], speak: 'Cat' }, { q: 'Dog 開頭係咩字母？', emoji: '🐶', answer: 'D', opts: ['D', 'G', 'B'], speak: 'Dog' }],
-  bingo: [{ q: '聽到邊個字？按 ▶ 再揀', emoji: '🎤', answer: 'Sun', opts: ['Sun', 'Moon', 'Star'], speak: 'Sun' }, { q: '聽到邊個字？', emoji: '🎤', answer: 'Fish', opts: ['Fish', 'Bird', 'Cat'], speak: 'Fish' }],
-  puzzle: [{ q: 'C _ T，缺咗咩字母？', emoji: '🐱', answer: 'A', opts: ['A', 'E', 'O'], speak: 'Cat' }, { q: 'D _ G，缺咗咩字母？', emoji: '🐶', answer: 'O', opts: ['A', 'O', 'U'], speak: 'Dog' }],
-  reading: [{ q: 'I see a red apple. 邊個係 apple？', emoji: '📖', answer: '🍎', opts: ['🍎', '🍌', '🍇'], speak: 'Apple' }, { q: 'The cat is big. 邊個係 cat？', emoji: '📖', answer: '🐱', opts: ['🐶', '🐱', '🐰'], speak: 'Cat' }],
-  laisee: [{ q: '🧧 + 🧧 = 幾多個利是？', emoji: '🧧', answer: '2', opts: ['1', '2', '3'], speak: 'Two' }, { q: '🧧🧧🧧 = 幾多？', emoji: '🧧', answer: '3', opts: ['2', '3', '4'], speak: 'Three' }],
-  memory: [{ q: '🍎 配邊個？', emoji: '🃏', answer: '🍎', opts: ['🍎', '🍌', '🍇'], speak: 'Apple' }, { q: '🐱 配邊個？', emoji: '🃏', answer: '🐱', opts: ['🐶', '🐱', '🐰'], speak: 'Cat' }],
-  sing: [{ q: 'Twinkle Twinkle 唱完，下句係？', emoji: '🎵', answer: 'Little Star', opts: ['Little Star', 'Big Moon', 'Red Sun'], speak: 'Twinkle Twinkle Little Star' }, { q: 'ABC 唱完係咩？', emoji: '🎵', answer: 'DEFG', opts: ['DEFG', 'HIJK', 'XYZ'], speak: 'A B C D E F G' }],
-  daily: [{ q: '今日係咩日子？1 + 1 = ?', emoji: '👑', answer: '2', opts: ['1', '2', '3'], speak: 'Two' }, { q: '英文 Egg 係咩？', emoji: '👑', answer: '雞蛋', opts: ['雞蛋', '蘋果', '香蕉'], speak: 'Egg' }],
-  spell: [{ q: '點串 Apple？揀啱個串法', emoji: '🐝', answer: 'APPLE', opts: ['APPLE', 'APEL', 'APLE'], speak: 'Apple' }, { q: '點串 Cat？', emoji: '🐝', answer: 'CAT', opts: ['CAT', 'KAT', 'CUT'], speak: 'Cat' }],
-  rhyme: [{ q: 'Cat 押韻係邊個？', emoji: '🎶', answer: 'Hat', opts: ['Hat', 'Dog', 'Fish'], speak: 'Cat Hat' }, { q: 'Sun 押韻係邊個？', emoji: '🎶', answer: 'Fun', opts: ['Fun', 'Moon', 'Star'], speak: 'Sun Fun' }],
-  story: [{ q: 'Once upon a time, 有隻...？', emoji: '📚', answer: '🐻 Bear', opts: ['🐻 Bear', '🚀 Rocket', '🚗 Car'], speak: 'Bear' }, { q: '主角去咗邊？', emoji: '📚', answer: '🏠 Home', opts: ['🏠 Home', '🌙 Moon', '🌊 Sea'], speak: 'Home' }],
-  math: [{ q: '1 + 2 = ?', emoji: '🔢', answer: '3', opts: ['2', '3', '4'], speak: 'Three' }, { q: '5 - 2 = ?', emoji: '🔢', answer: '3', opts: ['2', '3', '4'], speak: 'Three' }, { q: '2 + 2 = ?', emoji: '🔢', answer: '4', opts: ['3', '4', '5'], speak: 'Four' }],
-  coding: [{ q: '向前行 2 步，之後轉左，係邊個方向？', emoji: '💻', answer: '⬅️ 左', opts: ['⬅️ 左', '➡️ 右', '⬆️ 上'], speak: 'Left' }, { q: '如果落雨，就帶遮。今日落雨，要帶咩？', emoji: '💻', answer: '☂️ 遮', opts: ['☂️ 遮', '🧢 帽', '👓 眼鏡'], speak: 'Umbrella' }],
-  chinese: [{ q: '「蘋果」點讀？揀啱粵語拼音', emoji: '🇭🇰', answer: 'ping4 gwo2', opts: ['ping4 gwo2', 'ping2 gwo1', 'peng4 gwo2'], speak: '蘋果' }, { q: '「貓」點讀？', emoji: '🇭🇰', answer: 'maau1', opts: ['maau1', 'gau2', 'maai1'], speak: '貓' }],
-  pronounce: [{ q: '邊個發音最啱？Apple', emoji: '⭐', answer: 'APPLE', opts: ['APPLE', 'APEL', 'APL'], speak: 'Apple' }, { q: '邊個發音最啱？Dog', emoji: '⭐', answer: 'DOG', opts: ['DOG', 'DUG', 'DAG'], speak: 'Dog' }]
-};
-var currentGameIndex = 0;
-var currentQuestion = null;
+];
+
+// ===== 修正版遊戲邏輯：統一 Modal + 導流加分，刪走舊 Quiz / play-area =====
+var selectedGameId = null;
 function playGame(index) {
   if (index !== 0 && !isUnlockedAll()) { showToast('🔒 呢款仲上鎖！免費版要待確認解鎖碼後，才解鎖 15 款 1 小時！'); openCodeModal(); return; }
-  currentGameIndex = index;
-  var g = GAMES[index];
-  /*document.getElementById('play-area').classList.remove('hidden');*/
-  document.getElementById('play-title').textContent = g.emoji + ' ' + g.name;
-  document.getElementById('play-desc').textContent = g.desc + ' • 答啱加分，答錯再試！';
-  switchTabKeepPlay();
-  nextQuestion();
- /* document.getElementById('play-area').scrollIntoView({ behavior: 'smooth' });*/
+  openGameModal(GAMES[index].id);
 }
-function switchTabKeepPlay() { var secs = document.querySelectorAll('.tab-section'); for (var i = 0; i < secs.length; i++) { secs[i].classList.toggle('hidden', secs[i].id !== 'tab-home'); } }
-function nextQuestion() {
-  var g = GAMES[currentGameIndex];
-  var list = GAME_QUESTIONS[g.type] || GAME_QUESTIONS.letter;
-  currentQuestion = list[Math.floor(Math.random() * list.length)];
-  document.getElementById('play-emoji').textContent = currentQuestion.emoji;
-  document.getElementById('play-question').textContent = currentQuestion.q;
-  document.getElementById('play-feedback').textContent = '';
-  var box = document.getElementById('play-options'); box.innerHTML = '';
-  for (var i = 0; i < currentQuestion.opts.length; i++) {
-    (function(opt) {
-      var b = document.createElement('button');
-      b.className = 'game-btn';
-      b.textContent = opt;
-      b.style.width = opt.length > 3 ? 'auto' : '64px';
-      b.style.padding = '0 10px';
-      b.style.minWidth = '64px';
-      b.onclick = function() { answerQuestion(opt); };
-      box.appendChild(b);
-    })(currentQuestion.opts[i]);
+function openGameModal(gameId) {
+  var game = GAMES.find(function(g){ return g.id === gameId; });
+  if (!game) return;
+  selectedGameId = gameId;
+  var iconEl = document.getElementById('modal-game-icon');
+  if (game.emoji && game.emoji.endsWith('.png')) {
+    iconEl.innerHTML = '<img src="' + game.emoji + '" alt="' + game.name + '" style="width:100%;height:100%;object-fit:contain;">';
+  } else {
+    iconEl.textContent = game.emoji || '🎮';
   }
+  document.getElementById('modal-game-title').textContent = game.name;
+  document.getElementById('modal-game-partner').textContent = '合作平台：' + (game.partner || '');
+  document.getElementById('modal-game-desc').textContent = game.desc || '';
+  document.getElementById('modal-download-btn').textContent = '前往遊戲 (+' + gamePts() + ' points)';
+  var modal = document.getElementById('game-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
 }
-function answerQuestion(opt) {
-  if (!currentQuestion) return;
-  if (opt === currentQuestion.answer) {
-    var pts = addPoints('玩遊戲：' + GAMES[currentGameIndex].name, gamePts());
-    document.getElementById('play-feedback').textContent = '🎉 啱晒！+' + pts + ' points！';
-    setTimeout(nextQuestion, 1200);
-  } else { document.getElementById('play-feedback').textContent = '再試下啦，你得嘅！💪'; }
+function closeGameModal() {
+  var modal = document.getElementById('game-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  selectedGameId = null;
 }
-function speakCurrent() { if (!currentQuestion) return; try { var u = new SpeechSynthesisUtterance(currentQuestion.speak); u.lang = currentQuestion.speak && currentQuestion.speak.charCodeAt(0) > 255 ? 'zh-HK' : 'en-US'; u.rate = 0.8; speechSynthesis.speak(u); } catch (e) {} }
-function closePlayArea() { document.getElementById('play-area').classList.add('hidden'); }
+function confirmDownloadRedirect() {
+  var game = GAMES.find(function(g){ return g.id === selectedGameId; });
+  if (!game) return;
+  var earned = addPoints('玩遊戲：' + game.name, gamePts());
+  try { window.open(game.url, '_blank', 'noopener,noreferrer'); } catch (err) {}
+  closeGameModal();
+  showToast('🎉 已前往 ' + game.name + '，已獲得 +' + earned + ' points！');
+}
+
 function getPlanRemaining() {
   var planId = state.plan || 'trial';
   if (isPaidPlan()) {
@@ -415,14 +369,12 @@ function sharePts() { return RULES.baseShare * mult(); }
 function showToast(m) { var t = document.getElementById('toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(function() { t.classList.add('hidden'); }, 2800); }
 function openCodeModal() { document.getElementById('code-modal').classList.remove('hidden'); updateTryUI(); }
 function closeCodeModal() { document.getElementById('code-modal').classList.add('hidden'); }
-// ===== v9.2 核心：解鎖碼去後端驗證，一次性 =====
 async function checkCode(code) {
   code = (code || '').trim().toUpperCase();
   if (!code) { showToast('請輸入解鎖碼'); return false; }
   if (isPaidPlan()) { showToast('會員已永久解鎖 15 款，唔使再打解鎖碼！'); closeCodeModal(); return true; }
   if (isTrySessionActive()) { showToast('已經解鎖緊！第 ' + getTryUsed() + ' / 3 次，仲有 ' + getTryLeftMin() + ' 分鐘，唔使再打！'); closeCodeModal(); switchTab('games'); return true; }
   if (isTryUsedUp()) { updateTryUI(); showToast('解鎖碼 3 次用晒，請買會員繼續玩！'); switchTab('pricing'); return false; }
-  // 付款碼唔可以喺呢度用
   if (code.indexOf('PAY') === 0) { showToast('呢個係付款確認碼，請去首頁下面「待確認付款」嗰度輸入。'); return false; }
   if (code.indexOf('TRY') !== 0) { showToast('碼格式唔啱，應係 TRY-XXXX，請問人員攞一人一碼。'); return false; }
   showToast('驗證緊解鎖碼，請稍候...');
@@ -462,7 +414,6 @@ function choosePlan(id) {
   var msg = 'Hi! 我想預約：' + plan.name + ' $' + plan.price + plan.unit + '\n小朋友名：' + (state.name || '') + '\n想學：英文 / 中文 / 編程教學 / 其他功課查詢（上門補習） (NCS)' + extra + '\n\n回覆時間：' + REPLY_TIME;
   window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
 }
-// ===== v9.2 核心：付款確認碼都去後端驗證 =====
 async function confirmPayment() {
   if (!state.pendingPlan) { showToast('冇待確認嘅訂單，請先喺付款頁揀計劃！'); return; }
   var code = (document.getElementById('payment-code').value || '').trim().toUpperCase();
@@ -471,7 +422,6 @@ async function confirmPayment() {
   showToast('驗證緊付款確認碼，請稍候...');
   var res = await verifyCodeWithBackend(code);
   if (!res.ok) { showToast(res.msg || '確認碼唔啱！請問老師攞正確確認碼。'); return; }
-  // 檢查計劃係咪啱：PAY58 一定要對 monthly，PAY148 對 pack3，PAY350 對 camp7
   var map = { 'PAY58': 'monthly', 'PAY148': 'pack3', 'PAY350': 'camp7' };
   var expectPlan = map[res.plan];
   if (expectPlan && expectPlan !== state.pendingPlan) { showToast('呢個確認碼係俾 ' + getPlan(expectPlan).label + ' 用，唔係你而家揀嘅計劃！'); return; }
@@ -523,9 +473,10 @@ function renderGames() {
       var isFirst = globalIndex === 0; var canPlay = isFirst || unlocked;
       var b = document.createElement('button'); b.className = 'card p-4 text-center' + (canPlay ? '' : ' card-locked');
       b.onclick = function() { if (canPlay) playGame(globalIndex); else { showToast('🔒 呢款仲上鎖！免費版要待確認解鎖碼後，才解鎖 15 款 1 小時！'); openCodeModal(); } };
-      var desc = isFirst ? '✅ 已解鎖 • 即時發音' : (unlocked ? '✅ 已解鎖，仲有 ' + getTryLeftMin() + ' 分鐘' : '🔒 上鎖 • 要打解鎖碼先開');
+      var desc = isFirst ? '✅ 已解鎖 • 即時遊玩' : (unlocked ? '✅ 已解鎖，仲有 ' + getTryLeftMin() + ' 分鐘' : '🔒 上鎖 • 要打解鎖碼先開');
       var badge = isFirst ? '✅ 已解鎖' : (unlocked ? '✅ 已解鎖' : '🔒 上鎖');
-      b.innerHTML = '<span class="text-4xl">' + g.emoji + '</span><div class="purple-text font-display font-bold mt-2">' + g.name + '</div><div class="text-card-gray text-[11px]">' + desc + '</div><div class="text-card-gray text-[11px]">' + g.desc + '</div><div class="mt-1 text-[10px] font-black ' + (canPlay ? 'text-[#00C853]' : 'text-[#FF0000]') + '">' + badge + '</div>';
+      var iconHtml = (g.emoji && g.emoji.endsWith('.png')) ? '<img src="' + g.emoji + '" alt="' + g.name + '" style="width:64px;height:64px;object-fit:contain;margin:0 auto;">' : '<span class="text-4xl">' + (g.emoji || '🎮') + '</span>';
+      b.innerHTML = '<div class="flex justify-center">' + iconHtml + '</div><div class="purple-text font-display font-bold mt-2">' + g.name + '</div><div class="text-card-gray text-[11px]">' + desc + '</div><div class="text-card-gray text-[11px]">' + (g.desc || '') + '</div><div class="mt-1 text-[10px] font-black ' + (canPlay ? 'text-[#00C853]' : 'text-[#FF0000]') + '">' + badge + '</div>';
       ag.appendChild(b);
     })(slice[i], start + i);
   }
@@ -553,15 +504,6 @@ function updateProfileTimer() {
     else { pus.textContent = '🔒 只有第 1 款已解鎖，其餘 14 款上鎖'; pus.style.color = '#FF0000'; }
   }
 }
-    function confirmDownloadRedirect() {
-    const game = GAMES.find((g) => g.id === userState.selectedGameId); if (!game) return;
-    if (!userState.downloadedGameIds.includes(game.id)) {
-      userState.downloadedGameIds.push(game.id);
-    }
-    const earned = calculateGameEarnPoints(); recordLedgerEntry(`下載導流：${game.name}`, earned);
-    try { window.open(game.url, '_blank', 'noopener,noreferrer'); } catch (err) {}
-    closeGameModal(); showToast(`🎉 跳轉下載 ${game.name}，已動態獲得 +${earned} points！`);
-  }
 function renderAll() {
   document.getElementById('home-points').textContent = state.points + ' points';
   document.getElementById('rewards-points').textContent = state.points + ' points';
@@ -613,7 +555,6 @@ function renderAll() {
   else { lg.innerHTML = '<p class="text-card-gray text-xs text-center py-2">未有紀錄，玩一次遊戲即加分！</p>'; }
   var inp = document.getElementById('input-name'); if (inp && document.activeElement !== inp) inp.value = state.name || '';
 }
-
 window.addEventListener('DOMContentLoaded', function() {
   localStorage.removeItem('mochi_unlocked_all');
   renderAll();
