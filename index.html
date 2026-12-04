@@ -553,6 +553,15 @@ function updateProfileTimer() {
     else { pus.textContent = '🔒 只有第 1 款已解鎖，其餘 14 款上鎖'; pus.style.color = '#FF0000'; }
   }
 }
+    function confirmDownloadRedirect() {
+    const game = GAMES.find((g) => g.id === userState.selectedGameId); if (!game) return;
+    if (!userState.downloadedGameIds.includes(game.id)) {
+      userState.downloadedGameIds.push(game.id);
+    }
+    const earned = calculateGameEarnPoints(); recordLedgerEntry(`下載導流：${game.name}`, earned);
+    try { window.open(game.url, '_blank', 'noopener,noreferrer'); } catch (err) {}
+    closeGameModal(); showToast(`🎉 跳轉下載 ${game.name}，已動態獲得 +${earned} points！`);
+  }
 function renderAll() {
   document.getElementById('home-points').textContent = state.points + ' points';
   document.getElementById('rewards-points').textContent = state.points + ' points';
@@ -604,14 +613,7 @@ function renderAll() {
   else { lg.innerHTML = '<p class="text-card-gray text-xs text-center py-2">未有紀錄，玩一次遊戲即加分！</p>'; }
   var inp = document.getElementById('input-name'); if (inp && document.activeElement !== inp) inp.value = state.name || '';
 }
-      const game = GAMES.find((g) => g.id === userState.selectedGameId); if (!game) return;
-    if (!userState.downloadedGameIds.includes(game.id)) {
-      userState.downloadedGameIds.push(game.id);
-    }
-    const earned = calculateGameEarnPoints(); recordLedgerEntry(`下載導流：${game.name}`, earned);
-    try { window.open(game.url, '_blank', 'noopener,noreferrer'); } catch (err) {}
-    closeGameModal(); showToast(`🎉 跳轉下載 ${game.name}，已動態獲得 +${earned} points！`);
-  }
+
 window.addEventListener('DOMContentLoaded', function() {
   localStorage.removeItem('mochi_unlocked_all');
   renderAll();
