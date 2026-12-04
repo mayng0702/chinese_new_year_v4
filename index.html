@@ -6,10 +6,16 @@
 <title>麻糬學園 - 1小時免費試玩 x 3次</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;600;700;800;900&family=Noto+Sans+HK:wght@400;700;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{'deep-gold':'#7C3AED','card-gray':'#6B7280','plight':'#EDE9FE','plight2':'#DDD6FE','pdark':'#6D28D9'},fontFamily:{sans:['Inter','Noto Sans HK','sans-serif'],display:['Fredoka','Inter','Noto Sans HK','sans-serif']}}}}</script>
+<script>tailwind.config={theme:{extend:{colors:{'deep-gold':'#7C3AED','card-gray':'#6B7280'},fontFamily:{sans:['Inter','Noto Sans HK','sans-serif'],display:['Fredoka','Inter','Noto Sans HK','sans-serif']}}}}</script>
 <style>
 html,body{background:#EDE9FE;color:#4C1D95}
-.cny-bg{background:linear-gradient(180deg, rgba(255,255,255,.15), rgba(237,233,254,.55)),url('https://o-i-shi.com/wp-content/uploads/2024/11/sozai-344.jpg') center / cover fixed;min-height:100dvh}
+/* 1號背景：Pastel 雲朵天空 + Light Purple + 白霧，唔花、字清楚 */
+.cny-bg{
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.72) 0%, rgba(245,243,255,.68) 35%, rgba(237,233,254,.78) 100%),
+    url('https://static.vecteezy.com/system/resources/thumbnails/023/030/966/small_2x/hand-painted-watercolor-sky-cloud-background-with-a-pastel-colored-free-vector.jpg') center / cover fixed;
+  min-height:100dvh;
+}
 .corner{position:fixed;width:64px;height:64px;font-size:38px;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:1}
 .corner-tl{top:2px;left:2px}.corner-tr{top:2px;right:2px}.corner-bl{bottom:78px;left:2px}.corner-br{bottom:78px;right:2px}
 main,header,nav{position:relative;z-index:2}
@@ -33,11 +39,10 @@ main,header,nav{position:relative;z-index:2}
 input:disabled{background:#F3F4F6 !important;color:#9CA3AF !important}
 .plan-box{background:linear-gradient(90deg,#F5F3FF,#EDE9FE,#DDD6FE);border:2px solid #fff;border-radius:16px;padding:12px}
 .purple-text{color:#7C3AED}
-.purple-light-bg{background:#EDE9FE}
 </style>
 </head>
 <body class="cny-bg font-sans antialiased">
-<div class="corner corner-tl">🌈</div><div class="corner corner-tr">✨</div><div class="corner corner-bl">⭐</div><div class="corner corner-br">🌈</div>
+<div class="corner corner-tl">☁️</div><div class="corner corner-tr">✨</div><div class="corner corner-bl">⭐</div><div class="corner corner-br">☁️</div>
 
 <div id="code-modal" class="hidden fixed inset-0 z-[120] bg-black/50 flex items-center justify-center p-5">
   <div class="bg-white rounded-3xl p-5 w-full max-w-sm space-y-3 shadow-2xl">
@@ -58,7 +63,7 @@ input:disabled{background:#F3F4F6 !important;color:#9CA3AF !important}
 <section id="tab-home" class="tab-section animate-view space-y-4">
   <div class="text-center pt-1">
     <h1 class="vibrant-hero font-display font-bold text-5xl">麻糬學園</h1>
-    <p class="text-white text-xs font-black mt-1" style="text-shadow:0 1px 3px rgba(76,29,149,.6)">🌈 15 款教學遊戲 • 英文 / 中文 / 編程教學 • 支援 NCS 🌈</p>
+    <p class="text-white text-xs font-black mt-1" style="text-shadow:0 1px 3px rgba(76,29,149,.6)">☁️ 15 款教學遊戲 • 英文 / 中文 / 編程教學 • 支援 NCS ☁️</p>
     <p class="text-white text-[11px] font-bold mt-1" style="text-shadow:0 1px 3px rgba(76,29,149,.6)">⏰ 平日及週末 7:30pm 後統一回覆 • WhatsApp 解題每日只限 5 名</p>
     <div id="trial-banner" class="mt-2 inline-block bg-white/95 border-2 border-white text-[#4C1D95] text-xs font-bold px-3 py-1.5 rounded-full shadow">載入中...</div>
     <div id="unlock-status" class="mt-2"></div>
@@ -74,7 +79,6 @@ input:disabled{background:#F3F4F6 !important;color:#9CA3AF !important}
     <button onclick="switchTab('games')" class="card card-locked p-4 text-center"><span class="text-4xl">🌈</span><div class="purple-text font-display font-bold mt-2">解鎖另外 14 款</div><div class="text-card-gray text-[11px]">🔒 要打解鎖碼先開</div><div class="mt-2 vibrant-btn text-[10px] font-extrabold px-2 py-0.5 rounded-full inline-block">輸入解鎖碼 →</div></button>
   </div>
 
-  <!-- 真正可以玩嘅遊戲區 - 15 款都有小遊戲 -->
   <div id="play-area" class="card p-5 text-center space-y-3 hidden">
     <div class="flex justify-between items-center"><h3 id="play-title" class="purple-text font-display font-bold text-xl">遊戲</h3><button onclick="closePlayArea()" class="bg-[#EDE9FE] purple-text font-black text-xs px-2 py-1 rounded-full">✕ 關閉</button></div>
     <p id="play-desc" class="text-card-gray text-xs"></p>
@@ -143,7 +147,7 @@ input:disabled{background:#F3F4F6 !important;color:#9CA3AF !important}
 <section id="tab-pricing" class="tab-section hidden animate-view space-y-4">
   <div class="text-center"><h1 class="vibrant-hero font-display font-bold text-4xl">會員計劃</h1><p class="text-white text-xs mt-1 font-bold" style="text-shadow:0 1px 3px rgba(76,29,149,.6)">1 小時免費試玩 x 3 次 • 啱先再買 • 支援 NCS</p><div class="mt-2 inline-block bg-white/95 border-2 border-white text-[#4C1D95] text-xs font-bold px-3 py-1.5 rounded-full shadow">⏰ 平日及週末 7:30pm 後統一回覆</div><div class="mt-2 inline-block bg-white/95 border-2 border-white text-[#4C1D95] text-xs font-bold px-3 py-1.5 rounded-full shadow">💬 WhatsApp 解題每日只限 5 名，先報先得</div></div>
   <div class="card p-5 text-center space-y-3 rainbow-border relative">
-    <span class="absolute -top-2 left-1/2 -translate-x-1/2 vibrant-btn text-xs font-black px-3 py-1 rounded-full">🌈 最受歡迎</span>
+    <span class="absolute -top-2 left-1/2 -translate-x-1/2 vibrant-btn text-xs font-black px-3 py-1 rounded-full">☁️ 最受歡迎</span>
     <h2 class="purple-text font-display font-bold text-2xl mt-1">1 小時免費試玩</h2>
     <p class="text-card-gray text-xs">可試玩 3 次，每次 1 小時，試到啱為止</p>
     <div class="purple-text"><span class="text-5xl font-black">$0</span><span class="font-bold"> / 1 小時 x 3次</span></div>
@@ -218,7 +222,6 @@ var TRY_ONE_HOUR = 3600000;
 var TRY_USED_KEY = 'mochi_try_used_count';
 var TRY_END_KEY = 'mochi_try_end';
 var REPLY_TIME = '平日及週末 7:30pm 後統一回覆。7:30 前問，7:30 後覆。7:30pm 後問，聽晚 7:30pm 後覆。';
-
 function getTryUsed() { return Number(localStorage.getItem(TRY_USED_KEY) || 0); }
 function getTryEnd() { return Number(localStorage.getItem(TRY_END_KEY) || 0); }
 function getTryLeftSec() { var e = getTryEnd(); if (!e) return 0; return Math.max(0, Math.floor((e - Date.now()) / 1000)); }
@@ -226,7 +229,6 @@ function getTryLeftMin() { return Math.ceil(getTryLeftSec() / 60); }
 function isTrySessionActive() { return getTryEnd() > Date.now(); }
 function isTryUsedUp() { return getTryUsed() >= TRY_MAX_USES; }
 function startTrySession() { if (isTryUsedUp()) return false; var used = getTryUsed() + 1; localStorage.setItem(TRY_USED_KEY, String(used)); localStorage.setItem(TRY_END_KEY, String(Date.now() + TRY_ONE_HOUR)); return used; }
-
 var PLANS = [
   { id: 'trial', name: '1 小時免費試玩', price: 0, unit: '/ 1 小時 x 3次', label: '1 小時免費試玩 x 3次' },
   { id: 'monthly', name: '玩遊戲', price: 58, unit: '/ 月', label: '玩遊戲 $58 / 月' },
@@ -236,7 +238,6 @@ var PLANS = [
 var PLANS_BY_ID = {};
 for (var pi = 0; pi < PLANS.length; pi++) { PLANS_BY_ID[PLANS[pi].id] = PLANS[pi]; }
 function getPlan(id) { return PLANS_BY_ID[id] || PLANS[0]; }
-
 function isPaidPlan() {
   if (!state) return false;
   var p = state.plan;
@@ -250,8 +251,6 @@ function isPaidPlan() {
   return false;
 }
 function isUnlockedAll() { if (isPaidPlan()) return true; if (isTrySessionActive()) return true; return false; }
-
-// 15 款遊戲資料 + 每款真係玩得嘅題目
 var GAMES = [
   { name: 'Letter Adventure', emoji: '🐻', type: 'letter', desc: '聽音揀字母' },
   { name: 'Sound Bingo', emoji: '🎤', type: 'bingo', desc: '聽音揀啱個字' },
@@ -327,16 +326,10 @@ function answerQuestion(opt) {
     var pts = addPoints('玩遊戲：' + GAMES[currentGameIndex].name, gamePts());
     document.getElementById('play-feedback').textContent = '🎉 啱晒！+' + pts + ' points！';
     setTimeout(nextQuestion, 1200);
-  } else {
-    document.getElementById('play-feedback').textContent = '再試下啦，你得嘅！💪';
-  }
+  } else { document.getElementById('play-feedback').textContent = '再試下啦，你得嘅！💪'; }
 }
-function speakCurrent() {
-  if (!currentQuestion) return;
-  try { var u = new SpeechSynthesisUtterance(currentQuestion.speak); u.lang = currentQuestion.speak && currentQuestion.speak.charCodeAt(0) > 255 ? 'zh-HK' : 'en-US'; u.rate = 0.8; speechSynthesis.speak(u); } catch (e) {}
-}
+function speakCurrent() { if (!currentQuestion) return; try { var u = new SpeechSynthesisUtterance(currentQuestion.speak); u.lang = currentQuestion.speak && currentQuestion.speak.charCodeAt(0) > 255 ? 'zh-HK' : 'en-US'; u.rate = 0.8; speechSynthesis.speak(u); } catch (e) {} }
 function closePlayArea() { document.getElementById('play-area').classList.add('hidden'); }
-
 function getPlanRemaining() {
   var planId = state.plan || 'trial';
   if (isPaidPlan()) {
@@ -457,7 +450,6 @@ function askHomework() {
   window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
 }
 function openPlayGame() { playGame(0); }
-function speakWord() { speakCurrent(); }
 function switchTab(n) { var secs = document.querySelectorAll('.tab-section'); for (var i = 0; i < secs.length; i++) { secs[i].classList.toggle('hidden', secs[i].id !== 'tab-' + n); } var btns = document.querySelectorAll('.nav-btn'); for (var j = 0; j < btns.length; j++) { var a = btns[j].dataset.tab === n; btns[j].classList.toggle('text-deep-gold', a); btns[j].classList.toggle('text-card-gray', !a); } window.scrollTo({ top: 0, behavior: 'smooth' }); renderAll(); }
 function toggleVip() { state.isVip = !state.isVip; saveAll(); renderAll(); showToast(state.isVip ? '👑 VIP 2x 已開' : '已轉標準 1x'); }
 function shareToFriends() { if (state.shareToday >= RULES.dailyShare) { showToast('今日分享已到上限'); return; } try { if (navigator.share) navigator.share({ title: '麻糬學園', text: '🌈 一齊嚟 麻糬學園 1 小時免費試玩 x 3次！', url: SHARE_URL }); } catch (e) {} state.shareToday++; var pts = addPoints('分享給朋友', sharePts()); showToast('分享成功 +' + pts + ' points！'); }
@@ -522,7 +514,6 @@ function renderAll() {
   document.getElementById('rewards-points').textContent = state.points + ' points';
   document.getElementById('vip-text').textContent = state.isVip ? 'VIP 2x' : '標準 1x';
   var v2 = document.querySelector('.vip-text-2'); if (v2) v2.textContent = state.isVip ? 'VIP 2x 已開' : '標準 1x';
-  // 左上角：訪客模式 / 會員，確認付款後即刻轉
   var hr = document.getElementById('header-ref');
   if (hr) { if (isPaidPlan()) hr.textContent = '👑 會員 • ' + (state.name || state.ref); else hr.textContent = '訪客模式'; }
   document.getElementById('profile-name').textContent = state.name || state.ref;
