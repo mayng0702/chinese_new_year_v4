@@ -527,11 +527,11 @@ function renderAll() {
   var phe = document.getElementById('profile-homework-expiry'); if (phe) phe.textContent = state.homeworkExpiry ? ('到期：' + new Date(state.homeworkExpiry).toLocaleDateString() + ' • 每日最多 1 題，過期作廢') : '';
   var ppend = document.getElementById('profile-pending'); if (ppend) ppend.textContent = state.pendingPlan ? '⏳ 待確認：' + getPlan(state.pendingPlan).label + ' • 待加 ' + state.pendingHomework + ' 題 • 未開始計時' : '';
   var us = document.getElementById('unlock-status');
-  if (us) {
+ /* if (us) {
     if (isUnlockedAll()) us.innerHTML = isPaidPlan() ? '<span class="inline-block bg-[#8B5CF6] text-white text-xs font-black px-3 py-1.5 rounded-full">👑 付費會員已永久解鎖 15 款！</span>' : '<span class="inline-block bg-[#8B5CF6] text-white text-xs font-black px-3 py-1.5 rounded-full">🎉 第 ' + getTryUsed() + ' / 3 次，仲有 ' + getTryLeftMin() + ' 分鐘，15 款已解鎖！</span>';
     else if (isTryUsedUp()) us.innerHTML = '<span class="inline-block bg-[#7C3AED] text-white text-xs font-black px-3 py-1.5 rounded-full">❌ 3 次用晒，請買會員</span>';
     else us.innerHTML = '<span class="inline-block bg-white/95 text-[#4C1D95] text-xs font-bold px-3 py-1.5 rounded-full">🔒 只有第 1 款已解鎖，其餘 14 款上鎖</span>';
-  }
+  }*/
   var uh = document.getElementById('unlock-hint'); if (uh) uh.textContent = isUnlockedAll() ? '✅ 已經解鎖晒，唔使再打' : (isTryUsedUp() ? '3 次用晒，請買會員' : '未解鎖：只可以玩第 1 款，打解鎖碼確認後先開 15 款 1 小時');
   var pb = document.getElementById('pending-box');
   if (pb) { if (state.pendingPlan) { pb.classList.remove('hidden'); document.getElementById('pending-text').textContent = '你已登記：' + getPlan(state.pendingPlan).label + '，待加 ' + state.pendingHomework + ' 題。未確認付款之前，功課題數係 ' + state.homeworkLeft + ' 題，唔會增加，計時都未開始。'; } else pb.classList.add('hidden'); }
