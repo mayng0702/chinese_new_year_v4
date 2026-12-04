@@ -9,12 +9,10 @@
 <script>tailwind.config={theme:{extend:{colors:{'deep-gold':'#7C3AED','card-gray':'#6B7280'},fontFamily:{sans:['Inter','Noto Sans HK','sans-serif'],display:['Fredoka','Inter','Noto Sans HK','sans-serif']}}}}</script>
 <style>
 html,body{background:#EDE9FE;color:#4C1D95}
-/* 1號背景：Pastel 雲朵天空 + 白霧 */
 .cny-bg{background:linear-gradient(180deg, rgba(255,255,255,.72) 0%, rgba(245,243,255,.68) 35%, rgba(237,233,254,.78) 100%),url('https://static.vecteezy.com/system/resources/thumbnails/023/030/966/small_2x/hand-painted-watercolor-sky-cloud-background-with-a-pastel-colored-free-vector.jpg') center / cover fixed;min-height:100dvh}
 .corner{position:fixed;width:64px;height:64px;font-size:32px;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:1;opacity:.6}
 .corner-tl{top:2px;left:2px}.corner-tr{top:2px;right:2px}.corner-bl{bottom:78px;left:2px}.corner-br{bottom:78px;right:2px}
 main,header,nav{position:relative;z-index:2}
-/* 標題：平面 Light Purple，唔用 3D 字，唔花 */
 .vibrant-hero{color:#7C3AED;font-weight:900}
 .vibrant-sub{color:#8B5CF6;font-weight:900}
 .vibrant-btn{background:linear-gradient(90deg,#A78BFA,#8B5CF6,#7C3AED) !important;color:#fff !important;border:2px solid #fff !important;box-shadow:0 4px 0 rgba(76,29,149,.2),0 6px 14px rgba(124,58,237,.2) !important;white-space:normal !important;line-height:1.35 !important}
@@ -35,7 +33,6 @@ main,header,nav{position:relative;z-index:2}
 input:disabled{background:#F3F4F6 !important;color:#9CA3AF !important}
 .plan-box{background:linear-gradient(90deg,#F5F3FF,#EDE9FE,#DDD6FE);border:2px solid #fff;border-radius:16px;padding:12px}
 .purple-text{color:#7C3AED}
-/* 修正按鈕唔夠位：全闊 + 自動換行 */
 .btn-full{width:100% !important;white-space:normal !important;word-break:break-all !important;line-height:1.4 !important;padding-left:12px !important;padding-right:12px !important}
 .input-full{width:100% !important;min-width:0 !important}
 </style>
@@ -72,7 +69,7 @@ input:disabled{background:#F3F4F6 !important;color:#9CA3AF !important}
     <div class="flex gap-2 items-center"><span class="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow">🪙</span><span id="home-points" class="font-display font-bold text-xl text-white">0 points</span></div>
     <button onclick="toggleVip()" class="bg-white px-3 py-1.5 rounded-full purple-text font-extrabold text-xs shadow">👑 <span id="vip-text">VIP 2x</span></button>
   </div>
-  <h2 class="vibrant-sub font-display font-bold text-2xl">Games for You 🎮</h2>
+  <h2 class="vibrant-sub font-display font-bold text-2xl">專屬遊戲 🎮</h2>
   <div class="grid grid-cols-2 gap-3.5">
     <button onclick="playGame(0)" class="card p-4 text-center"><span class="text-4xl">🐻</span><div class="purple-text font-display font-bold mt-2">Letter Adventure</div><div class="text-card-gray text-[11px]">✅ 已解鎖 • 即時發音</div><div class="mt-2 bg-[#EDE9FE] purple-text text-[10px] font-extrabold px-2 py-0.5 rounded-full inline-block">玩 1 次 +<span class="earn-pts">100</span> pts</div></button>
     <button onclick="switchTab('games')" class="card card-locked p-4 text-center"><span class="text-4xl">🌈</span><div class="purple-text font-display font-bold mt-2">解鎖另外 14 款</div><div class="text-card-gray text-[11px]">🔒 要打解鎖碼先開</div><div class="mt-2 vibrant-btn text-[10px] font-extrabold px-2 py-0.5 rounded-full inline-block">輸入解鎖碼</div></button>
@@ -89,7 +86,6 @@ input:disabled{background:#F3F4F6 !important;color:#9CA3AF !important}
     <p class="text-[11px] text-card-gray">答啱 +100 分，答錯唔扣分，再試過！</p>
   </div>
 
-  <!-- 修正：免費版確認解鎖唔夠位，改上下排全闊 -->
   <div id="unlock-box" class="card p-4 space-y-2">
     <h3 class="purple-text font-bold text-sm">🔓 免費版：輸入解鎖碼先解鎖</h3>
     <p class="text-card-gray text-xs leading-relaxed">一開始只有 <b>第 1 款已解鎖</b>，其餘 14 款上鎖 🔒<br>1. 禁「免費試玩」→ WhatsApp 聯絡我哋<br>2. 人員驗證後，會 WhatsApp 俾你解鎖碼<br>3. 打啱一次 = 解鎖 15 款 1 小時，<b>最多 3 次，打錯唔扣</b></p>
@@ -100,7 +96,6 @@ input:disabled{background:#F3F4F6 !important;color:#9CA3AF !important}
     <button id="home-usedup-btn" onclick="switchTab('pricing')" class="hidden w-full bg-[#7C3AED] text-white font-black py-3 rounded-xl text-sm">3 次用晒，買會員繼續玩</button>
   </div>
 
-  <!-- 修正：待確認付款按鈕唔夠位，改上下排全闊 -->
   <div id="pending-box" class="card p-4 space-y-2 hidden" style="border-color:#DDD6FE">
     <h3 class="purple-text font-bold text-sm">⏳ 待確認付款</h3>
     <p id="pending-text" class="text-card-gray text-xs leading-relaxed"></p>
@@ -114,11 +109,10 @@ input:disabled{background:#F3F4F6 !important;color:#9CA3AF !important}
 </section>
 
 <section id="tab-games" class="tab-section hidden animate-view space-y-4">
-  <h1 class="vibrant-hero font-display font-bold text-4xl text-center">Games for You</h1>
+  <h1 class="vibrant-hero font-display font-bold text-4xl text-center">專屬遊戲</h1>
   <p class="text-center text-[#6D28D9] text-xs font-bold">15 款遊戲 • 一頁顯示 8 款 • 一開始只有第 1 款開咗，其餘 14 款上鎖</p>
   <div id="unlock-banner-games" class="card p-3 text-center hidden"><p id="unlock-banner-text" class="purple-text text-xs font-bold">🎉 已解鎖 15 款！</p></div>
   <div id="locked-banner-games" class="card p-3 text-center"><p class="purple-text text-xs font-bold">🔒 一開始只有第 1 款已解鎖，其餘 14 款上鎖</p><p class="text-card-gray text-[11px] mt-0.5">免費版要待確認解鎖碼後，才解鎖 15 款 1 小時</p></div>
-  <!-- Games 頁同樣修正：上下排全闊 -->
   <div class="card p-3 space-y-2">
     <input id="games-code-input" placeholder="輸入解鎖碼確認解鎖" class="input-full p-3 rounded-xl border-2 border-[#DDD6FE] font-black uppercase text-center text-sm outline-none">
     <button id="games-unlock-btn" onclick="submitUnlockCodeFromGames()" class="vibrant-btn btn-full font-black text-sm py-3 rounded-xl">確認解鎖</button>
@@ -134,7 +128,7 @@ input:disabled{background:#F3F4F6 !important;color:#9CA3AF !important}
 </section>
 
 <section id="tab-rewards" class="tab-section hidden animate-view space-y-4">
-  <h1 class="vibrant-hero font-display font-bold text-4xl text-center">Rewards</h1>
+  <h1 class="vibrant-hero font-display font-bold text-4xl text-center">獎勵</h1>
   <div class="vibrant-box rounded-3xl p-4"><div id="rewards-points" class="font-display font-bold text-3xl text-white">0 points</div><div class="mt-3 bg-white/90 rounded-full h-3.5 p-0.5 overflow-hidden"><div id="rewards-bar" class="vibrant-bar h-full rounded-full" style="width:0%"></div></div><p id="rewards-hint" class="text-white text-[11px] font-black mt-2 text-center"></p></div>
   <div class="card p-5 rainbow-border space-y-2">
     <div class="purple-text text-xs font-black">💬 終極獎賞</div>
@@ -166,7 +160,7 @@ input:disabled{background:#F3F4F6 !important;color:#9CA3AF !important}
 </section>
 
 <section id="tab-profile" class="tab-section hidden animate-view space-y-4">
-  <div class="flex justify-between items-center"><button onclick="switchTab('home')" class="text-[#7C3AED] font-black text-2xl px-2">←</button><h1 class="vibrant-hero font-display font-bold text-3xl">Profile</h1><span class="w-9"></span></div>
+  <div class="flex justify-between items-center"><button onclick="switchTab('home')" class="text-[#7C3AED] font-black text-2xl px-2">←</button><h1 class="vibrant-hero font-display font-bold text-3xl">簡介</h1><span class="w-9"></span></div>
   <div class="card p-5 space-y-4">
     <div class="text-center"><div class="w-24 h-24 mx-auto rounded-3xl bg-[#EDE9FE] border-2 border-[#DDD6FE] flex items-center justify-center text-6xl">🍡</div><h2 id="profile-name" class="purple-text font-display font-bold text-2xl mt-2">訪客</h2><p id="profile-exp" class="text-card-gray text-xs mt-0.5">未開始試玩</p></div>
     <div class="plan-box space-y-1.5">
@@ -206,7 +200,6 @@ input:disabled{background:#F3F4F6 !important;color:#9CA3AF !important}
 <div class="h-6"></div>
 </main>
 
-<!-- 底下 Navigation：中文 -->
 <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[94%] max-w-md z-40 nav-float rounded-3xl px-1 py-1.5"><div class="grid grid-cols-5 gap-0.5">
 <button data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center py-1.5 rounded-2xl text-deep-gold font-bold"><span>🏠</span><span class="text-[12px]">首頁</span></button>
 <button data-tab="games" onclick="switchTab('games')" class="nav-btn flex flex-col items-center py-1.5 rounded-2xl text-card-gray font-bold"><span>🎮</span><span class="text-[12px]">遊戲</span></button>
